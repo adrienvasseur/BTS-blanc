@@ -116,4 +116,12 @@
             android:layout_weight="1"
             android:text="@string/details" />
     </LinearLayout>
+
+    <!-- Accès à l'écran « Avis sur la séance » -->
+    <Button
+        android:id="@+id/button_avis"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/avis" />
 </LinearLayout>

@@ -104,6 +104,12 @@ public class MeteoFragment extends Fragment {
             NavHostFragment.findNavController(this).navigate(action);
         });
 
+        // Écran « Avis sur la séance »
+        binding.buttonAvis.setOnClickListener(v ->
+                NavHostFragment.findNavController(this).navigate(
+                        MeteoFragmentDirections
+                                .actionMeteoFragmentToAvisSeanceFragment()));
+
     }
     @Override
     public void onDestroyView() {

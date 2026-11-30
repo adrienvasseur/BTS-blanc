@@ -20,4 +20,13 @@
     <string name="titre_air">Qualité de l\'air</string>
     <string name="format_pm25">PM2,5 : %1$.1f µg/m³</string>
     <string name="air_indisponible">Qualité de l\'air non disponible</string>
+
+    <!-- Avis séance -->
+    <string name="avis">Avis séance</string>
+    <string name="avis_seance_titre">Avis sur la séance</string>
+    <string name="seance_terre">Séance sur terre</string>
+    <string name="seance_eau">Séance sur eau</string>
+    <string name="maintenue">Maintenue</string>
+    <string name="annulee">Annulée</string>
+    <string name="avis_pas_charge">Données non disponibles : impossible de calculer l\'avis</string>
 </resources>
