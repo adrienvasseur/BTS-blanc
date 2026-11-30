@@ -7,6 +7,7 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.example.mvvm_note.BuildConfig;
 import com.example.mvvm_note.data.api.OpenWeatherService;
+import com.example.mvvm_note.data.model.AirPollution;
 import com.example.mvvm_note.data.model.Forecast;
 import com.example.mvvm_note.data.model.Weather;
 
@@ -27,6 +28,9 @@ public class MeteoRepository {
     private final MutableLiveData<Forecast> previsions =
             new MutableLiveData<>();
 
+    private final MutableLiveData<AirPollution> air =
+            new MutableLiveData<>();
+
     private final MutableLiveData<String> erreur =
             new MutableLiveData<>();
 
@@ -42,6 +46,11 @@ public class MeteoRepository {
     public LiveData<Forecast> getPrevisions() {
         return previsions;
     }
+
+    public LiveData<AirPollution> getAir() {
+        return air;
+    }
+
     public LiveData<String> getErreur() {
         return erreur;
     }
@@ -110,6 +119,36 @@ public class MeteoRepository {
         });
     }
 
+    public void chargerQualiteAir(double lat, double lon) {
+        // 1. Préparer la requête
+        Call<AirPollution> call = service.getAirPollution(
+                lat, lon, BuildConfig.OWM_API_KEY);
+
+        // 2. L'envoyer en arrière-plan. Retrofit rappellera onResponse
+        //    ou onFailure, sur le thread principal, à l'arrivée.
+        call.enqueue(new Callback<AirPollution>() {
+
+            // Le serveur a répondu (code 200, 401, 404, 500...)
+            @Override
+            public void onResponse(Call<AirPollution> call,
+                                   Response<AirPollution> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    air.setValue(response.body());
+                } else {
+                    // Message préfixé : on distingue l'échec air de l'échec météo
+                    erreur.setValue("Qualité de l'air : " + response.code());
+                }
+            }
+
+            // Pas de réponse exploitable : pas de réseau, délai
+            // dépassé, JSON qui ne correspond pas aux classes...
+            @Override
+            public void onFailure(Call<AirPollution> call,
+                                  Throwable t) {
+                erreur.setValue("Échec réseau (air) : " + t.getMessage());
+            }
+        });
+    }
 }
 
 
